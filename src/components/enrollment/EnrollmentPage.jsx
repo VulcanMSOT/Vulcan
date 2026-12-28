@@ -186,7 +186,11 @@ export default function EnrollmentPage() {
       )}
 
       {/* 6. Active Experience Scenes */}
-      <div className="relative z-20 w-full min-h-screen flex flex-col items-center justify-center">
+      <div
+        className={`relative z-20 w-full min-h-[100dvh] flex flex-col items-center ${
+          sceneState === 'intro' ? 'justify-center' : 'justify-start sm:justify-center'
+        }`}
+      >
         <AnimatePresence mode="wait">
           {sceneState === 'intro' && (
             <motion.div
@@ -207,7 +211,7 @@ export default function EnrollmentPage() {
           {(sceneState === 'form' || sceneState === 'submitting') && (
             <motion.div
               key="form-scene"
-              className="w-full pt-16"
+              className="w-full pt-20 pb-10 sm:pt-16 sm:pb-6"
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
