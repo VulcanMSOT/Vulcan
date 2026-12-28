@@ -32,14 +32,18 @@ export default function LoadingScreen({
   const startTimeRef = useRef(0);
   const isCompletingRef = useRef(false);
 
-  // 1. Lock document scrolling during loading
+  // 1. Lock document scrolling ONLY while loading screen is visible
   useEffect(() => {
+    if (!visible) {
+      document.body.style.overflow = '';
+      return;
+    }
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prevOverflow;
     };
-  }, []);
+  }, [visible]);
 
   // 2. Continuous ripple wave animation for molten surface meniscus
   useEffect(() => {

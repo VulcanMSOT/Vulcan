@@ -136,7 +136,7 @@ export default function FormSteps({
   };
 
   return (
-    <div className="relative z-20 w-full max-w-xl mx-auto px-4 py-8 select-none">
+    <div className="relative z-20 w-full max-w-xl mx-auto px-4 py-4 sm:py-8">
       {/* 3D Glassmorphic HUD Container */}
       <motion.div
         className="relative rounded-2xl bg-vulcan-card/85 backdrop-blur-2xl border border-vulcan-gold/25 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_30px_rgba(245,166,35,0.08)] overflow-hidden"
