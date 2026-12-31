@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowLeft, Flame } from 'lucide-react';
 import ForgeCanvas from './3d/ForgeCanvas';
 import QuietEmberBackground from './QuietEmberBackground';
 import IntroScene from './IntroScene';
@@ -33,7 +34,7 @@ export default function EnrollmentPage() {
     const prevTitle = document.title;
     document.title = ENROLLMENT_PUBLIC
       ? 'Vulcan Club Enrollment 2026 | Applications Open'
-      : 'Vulcan Club Enrollment 2026 | Private Preview';
+      : 'Vulcan Club Enrollment 2026 | Intake Closed';
 
     let metaRobots = document.querySelector('meta[name="robots"]');
     let created = false;
@@ -105,6 +106,70 @@ export default function EnrollmentPage() {
     setStep(1);
     setSceneState('intro');
   };
+
+  if (!ENROLLMENT_PUBLIC) {
+    return (
+      <div className="relative w-full min-h-[100dvh] bg-[#050505] text-white overflow-x-hidden flex flex-col justify-between selection:bg-vulcan-gold/25 selection:text-vulcan-gold">
+        <QuietEmberBackground
+          sceneState="intro"
+          prefersReducedMotion={prefersReducedMotion}
+          isMobile={isMobile}
+        />
+
+        <header className="relative z-20 w-full px-6 sm:px-10 lg:px-16 py-5 flex items-center justify-between border-b border-zinc-800/50 bg-[#050506]/75 backdrop-blur-md">
+          <a href="/" className="flex items-center gap-3">
+            <img
+              src="/assets/vulcan-logo.png"
+              alt="Vulcan emblem"
+              className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+            />
+            <span className="font-sans font-extrabold text-base sm:text-lg tracking-tight text-white lowercase">
+              vulcan club
+            </span>
+          </a>
+
+          <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-800 bg-zinc-950/80">
+            <span className="w-1.5 h-1.5 rounded-full bg-zinc-500" />
+            <span className="font-mono text-[11px] sm:text-xs text-zinc-400 tracking-tight uppercase">
+              Intake Closed
+            </span>
+          </div>
+        </header>
+
+        <main className="relative z-20 flex-1 flex items-center justify-center px-4 py-12">
+          <div className="w-full max-w-lg rounded-2xl bg-vulcan-card/85 backdrop-blur-2xl border border-zinc-800/90 p-7 sm:p-10 text-center shadow-[0_20px_60px_rgba(0,0,0,0.85)]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-700/80 bg-zinc-900/80 mb-5">
+              <Flame className="w-3.5 h-3.5 text-zinc-400" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-300">
+                VULCAN CLUB • INTAKE 2026
+              </span>
+            </div>
+
+            <h1 className="font-sans font-black text-2xl sm:text-4xl text-white tracking-tight mb-3">
+              2026 Intake Is Closed
+            </h1>
+
+            <p className="font-sans text-sm sm:text-base text-zinc-400 leading-relaxed mb-8">
+              Applications for Vulcan Club Enrollment 2026 have closed. Thank you to everyone who applied — shortlisted candidates will hear from us directly.
+            </p>
+
+            <a
+              href="/"
+              className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-vulcan-gold/40 bg-vulcan-gold/10 hover:bg-vulcan-gold/20 text-vulcan-gold font-sans font-semibold text-sm transition-all duration-200"
+            >
+              <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+              <span>Return to Vulcan Club</span>
+            </a>
+          </div>
+        </main>
+
+        <footer className="relative z-20 px-6 sm:px-10 lg:px-16 py-4 flex items-center justify-between text-[11px] sm:text-xs font-mono text-zinc-500 border-t border-zinc-800/40 bg-[#050506]/80">
+          <span>MIRAI SCHOOL OF TECHNOLOGY</span>
+          <span>FIRST PRINCIPLES ENGINEERING</span>
+        </footer>
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-full min-h-screen bg-vulcan-bg text-white overflow-x-hidden selection:bg-vulcan-gold/25 selection:text-vulcan-gold">

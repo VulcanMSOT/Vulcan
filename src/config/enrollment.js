@@ -11,9 +11,8 @@ export const ENROLLMENT_ROUTE = '/enroll-2026-preview';
 // The public route (used once enrollment officially opens).
 export const ENROLLMENT_PUBLIC_ROUTE = '/enroll';
 
-// Toggle to go public. When false, only ENROLLMENT_ROUTE is active.
-// When true, ENROLLMENT_PUBLIC_ROUTE is also enabled and can be linked in the nav.
-export const ENROLLMENT_PUBLIC = true;
+// Toggle to go public. When false, intake is closed on the home page and /enroll shows a closed state.
+export const ENROLLMENT_PUBLIC = false;
 
 /**
  * Route matching helper used by main router.
@@ -27,7 +26,7 @@ export function isEnrollmentRoute(pathname) {
   if (clean === ENROLLMENT_ROUTE.toLowerCase()) return true;
   if (clean === ENROLLMENT_PUBLIC_ROUTE.toLowerCase()) return true;
   
-  // Also accept clean variations of the route
+  // Also accept clean variations of the route so bookmarks show the closed notice cleanly
   if (
     clean === '/enroll' ||
     clean === '/enrollment' ||
