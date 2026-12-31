@@ -5,6 +5,8 @@
  * client-side schema verification, and local fallback storage.
  */
 
+import { ENROLLMENT_PUBLIC } from '../config/enrollment';
+
 /**
  * Generate an authentic Vulcan reference ID: e.g. VLC-2026-A83K
  */
@@ -30,6 +32,10 @@ export function generateReferenceId() {
  * @returns {Promise<{ ok: boolean, referenceId: string, message: string, timestamp: string }>}
  */
 export async function submitEnrollment(formData) {
+  if (!ENROLLMENT_PUBLIC) {
+    throw new Error('Vulcan Club 2026 intake is currently closed.');
+  }
+
   // 1. Basic spam & bot checks
   if (formData.honeypot && formData.honeypot.trim() !== '') {
     // Silently trap bot without throwing so it doesn't try alternative exploits

@@ -19,6 +19,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
+  // Intake is currently closed unless explicitly re-opened via ENROLLMENT_OPEN=true
+  if (process.env.ENROLLMENT_OPEN !== 'true') {
+    return res.status(403).json({ error: 'Vulcan Club 2026 intake is currently closed.' });
+  }
+
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const { referenceId, name, classYear, domains, whyJoin } = body;
